@@ -79,3 +79,7 @@ They are random numbers behind rough country prefixes. Some will match addresses
 The design is dark only. Its intended typefaces, Cambon and Sohne, are commercial; install them and they are used, otherwise Cormorant Garamond, Inter and IBM Plex Mono stand in. The water images are computer-generated, not photographs; replace `public/art/water-dusk.jpg` and `water-morning.jpg` to use your own.
 
 Map outlines are Natural Earth data from the `world-atlas` package, drawn with Leaflet.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
