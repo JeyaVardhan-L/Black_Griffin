@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Console, BlackGriffin</title>
+  <meta name="description" content="Watch simulated visitors arrive on a live map, and change how many there are and where they come from.">
+  <link rel="icon" href="/art/mark.svg">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/console.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="identity">
+        <a class="brand" href="/" aria-label="BlackGriffin home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 8 9h4L6 21zM9 21 16.500 6h4L13 21zM16 21l4.500-9H23v3.500L20 21z"/></svg><span>BlackGriffin</span></a>
+        <h1 class="visually-hidden">Console</h1>
+        <!-- Keep this label: the figures on this page are generated, not measured. -->
+        <p class="badge">Simulated data</p>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>here now</dt><dd id="count">…</dd></div>
+        <div class="stat"><dt>visits today</dt><dd id="total">…</dd></div>
+      </dl>
+      <button type="button" class="capsule capsule-small" id="settings-toggle" aria-controls="settings" aria-expanded="true">Settings</button>
+    </div>
+  </header>
+
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <div class="layout" id="layout">
+    <main>
+      <section class="map-frame" aria-label="Map of simulated visitors here now. The session list below holds the same information as text.">
+        <div id="map"></div>
+        <p class="map-message" id="map-message">Loading the map</p>
+      </section>
+
+      <section class="log" aria-labelledby="log-title">
+        <div class="log-head">
+          <h2 id="log-title">Sessions</h2>
+          <div class="segments" role="group" aria-label="Which sessions to list">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="here" aria-pressed="false">Here now</button>
+          </div>
+          <button type="button" class="capsule capsule-small" id="pause" aria-pressed="false">Pause list</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Arrived</th><th scope="col">Location</th><th scope="col">IP address</th><th scope="col">Page</th>
+              <th scope="col">Came from</th><th scope="col">Browser</th><th scope="col" class="end">Stay</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty">Connecting to the simulator</p>
+      </section>
+    </main>
+
+    <aside class="settings" id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="target">Visitors at once</label>
+          <output for="target" id="target-out"></output>
+          <input type="range" id="target" name="target">
+        </div>
+        <div class="field">
+          <label for="speed">Speed</label>
+          <output for="speed" id="speed-out"></output>
+          <input type="range" id="speed" name="speed">
+        </div>
+        <fieldset>
+          <legend>Length of visit, in seconds</legend>
+          <div class="pair">
+            <label>Shortest <input type="number" inputmode="numeric" id="dwellMinSec" name="dwellMinSec" autocomplete="off" aria-describedby="form-message"></label>
+            <label>Longest <input type="number" inputmode="numeric" id="dwellMaxSec" name="dwellMaxSec" autocomplete="off" aria-describedby="form-message"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Where visitors come from</legend>
+          <div id="regions"></div>
+        </fieldset>
+        <p class="form-message" id="form-message" role="status"></p>
+        <button type="button" class="capsule" id="defaults">Reset to defaults</button>
+      </form>
+    </aside>
+  </div>
+
+  <noscript><p class="notice">This page needs JavaScript to show the live map.</p></noscript>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/console.js"></script>
+</body>
+</html>
