@@ -53,3 +53,15 @@ export function mergeConfig(current, patch) {
   }
   return { config };
 }
+
+/** Saved settings on top of the defaults, dropping regions since removed. */
+export function restoreConfig(savedConfig) {
+  const defaults = defaultConfig();
+  if (!savedConfig) return defaults;
+  const geoWeights = Object.fromEntries(
+    Object.entries(savedConfig.geoWeights ?? {}).filter(([region]) => Object.hasOwn(REGIONS, region)),
+  );
+  const { config, error } = mergeConfig(defaults, { ...savedConfig, geoWeights });
+  if (error) console.warn(`Saved settings ignored: ${error}`);
+  return config ?? defaults;
+}

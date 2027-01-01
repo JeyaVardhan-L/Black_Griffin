@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BlackGriffin: synthetic traffic for live dashboards</title>
   <meta name="description" content="BlackGriffin fills a live dashboard with simulated visitors, so you can test and demo it before real traffic arrives.">
-  <link rel="icon" href="/art/mark.svg">
-  <link rel="preload" href="/vendor/serif/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/tokens.css">
-  <link rel="stylesheet" href="/base.css">
-  <link rel="stylesheet" href="/home.css">
+  <meta property="og:title" content="BlackGriffin: synthetic traffic for live dashboards">
+  <meta property="og:description" content="Simulated visitors for testing and demonstrating a live dashboard before real traffic arrives.">
+  <link rel="icon" href="art/mark.svg">
+  <link rel="preload" href="vendor/serif/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
@@ -27,11 +29,11 @@
 
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="/" aria-label="BlackGriffin home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 8 9h4L6 21zM9 21 16.500 6h4L13 21zM16 21l4.500-9H23v3.500L20 21z"/></svg>BlackGriffin</a>
+      <a class="brand" href="./" aria-label="BlackGriffin home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 8 9h4L6 21zM9 21 16.500 6h4L13 21zM16 21l4.500-9H23v3.500L20 21z"/></svg>BlackGriffin</a>
       <nav class="nav" aria-label="Main">
         <a href="#system">System</a><a href="#uses">Uses</a><a href="#capabilities">Capabilities</a><a href="#start">Start</a>
       </nav>
-      <a class="capsule capsule-light capsule-small header-action" href="/console">Console</a>
+      <a class="capsule capsule-light capsule-small header-action" href="console">Console</a>
     </div>
   </header>
 
@@ -41,7 +43,7 @@
         <h1>Live traffic,<br>before launch day</h1>
         <p class="lede">BlackGriffin fills your live dashboard with simulated visitors who arrive, browse and leave. <span>Test the counts, the map and the quiet hours before anyone real shows up.</span></p>
         <div class="actions">
-          <a class="capsule capsule-light" href="/console">Open the console <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="capsule capsule-light" href="console">Open the console <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="capsule" href="#start">Run it locally</a>
         </div>
       </div>
@@ -79,7 +81,7 @@
               <button type="button" class="chapter-tab" aria-expanded="false"><i></i>04 Stream</button>
               <div class="chapter-body"><h3>Your dashboard hears about it live</h3>
                 <p>Arrivals, page views and departures go out over a WebSocket. Finished sessions are saved to disk, so the numbers survive a restart.</p>
-                <a class="capsule capsule-small" href="/console">Watch the stream</a></div>
+                <a class="capsule capsule-small" href="console">Watch the stream</a></div>
             </li>
           </ol>
           <div class="drafting">
@@ -129,7 +131,7 @@
               <div class="option-body" id="use-counts">
                 <p>Raise the target and watch your counter climb. Drop it and check that it drains without flickering.</p>
                 <ul class="checks"><li>Ramps, dips and a midnight reset</li><li>An averaged count beside the exact one</li></ul>
-                <a class="capsule capsule-small" href="/console?settings=open">Change the target</a>
+                <a class="capsule capsule-small" href="console?settings=open">Change the target</a>
               </div>
             </div>
             <div class="option" data-use="regions">
@@ -137,7 +139,7 @@
               <div class="option-body" id="use-regions">
                 <p>Weight the crowd toward the region your audience cares about, then show a map that keeps moving while you talk.</p>
                 <ul class="checks"><li>Seven regions with their own weights</li><li>A label that says the data is simulated</li></ul>
-                <a class="capsule capsule-small" href="/console?settings=open">Set the regions</a>
+                <a class="capsule capsule-small" href="console?settings=open">Set the regions</a>
               </div>
             </div>
             <div class="option" data-use="events">
@@ -145,7 +147,7 @@
               <div class="option-body" id="use-events">
                 <p>Point your consumer at the stream and turn up the speed. You see how it copes with bursts before your customers do.</p>
                 <ul class="checks"><li>Up to ten times normal speed</li><li>One JSON message per batch of events</li></ul>
-                <a class="capsule capsule-small" href="/api/sessions?limit=5">See the JSON</a>
+                <a class="capsule capsule-small" href="https://github.com/JeyaVardhan-L/Black_Griffin#using-the-data-elsewhere">Read the format</a>
               </div>
             </div>
           </div>
@@ -208,12 +210,14 @@
       <div class="frame start-grid">
         <div class="start-copy">
           <h2 id="start-title">Start with one command</h2>
-          <p class="lede">You need Node 20 or newer. The first run installs what it needs, and after that it works offline.</p>
+          <p class="lede">Clone the project with Node 20 or newer installed. The first run installs what it needs, and after that it works offline.</p>
           <ul class="checks checks-large"><li>No account to create</li><li>No keys or map service to set up</li><li>One file holds every place, browser and referrer</li></ul>
         </div>
         <div class="stage stage-morning">
           <div class="modules">
-            <div class="module"><p>Terminal</p><pre>npm start</pre></div>
+            <div class="module"><p>Terminal</p><pre>git clone https://github.com/JeyaVardhan-L/Black_Griffin.git
+cd Black_Griffin
+npm start</pre></div>
             <div class="module"><p>realism.js</p><pre>target: 80,
 speed: 1,
 dwellMinSec: 10,
@@ -227,32 +231,32 @@ dwellMaxSec: 240,</pre></div>
       </div>
       <div class="frame">
         <ul class="resources">
-          <li><a href="/console"><h3>Open the console</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>Watch the map and change the crowd as it moves.</p></a></li>
-          <li><a href="/readme"><h3>Read the guide</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>How the model works, and what each setting does.</p></a></li>
-          <li><a href="/realism"><h3>Tune the realism</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>Cities, browsers, referrers and pages in one file.</p></a></li>
-          <li><a href="/api/sessions?limit=5"><h3>Fetch sessions</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>The five newest finished visits, as JSON.</p></a></li>
+          <li><a href="console"><h3>Open the console</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>Watch the map and change the crowd as it moves.</p></a></li>
+          <li><a href="https://github.com/JeyaVardhan-L/Black_Griffin#readme"><h3>Read the guide</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>How the model works, and what each setting does.</p></a></li>
+          <li><a href="https://github.com/JeyaVardhan-L/Black_Griffin/blob/main/realism.js"><h3>Tune the realism</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>Cities, browsers, referrers and pages in one file.</p></a></li>
+          <li><a href="https://github.com/JeyaVardhan-L/Black_Griffin"><h3>Get the source</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>The whole project, under the MIT licence.</p></a></li>
         </ul>
       </div>
     </section>
 
     <section class="closing">
       <h2>Fill it, stress it and fix it before your first real visitor</h2>
-      <a class="capsule capsule-light" href="/console">Open the console <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="capsule capsule-light" href="console">Open the console <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
   </main>
 
   <footer class="footer">
     <div class="frame footer-grid">
       <div class="footer-id">
-        <a class="brand" href="/" aria-label="BlackGriffin home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 8 9h4L6 21zM9 21 16.500 6h4L13 21zM16 21l4.500-9H23v3.500L20 21z"/></svg>BlackGriffin</a>
+        <a class="brand" href="./" aria-label="BlackGriffin home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 8 9h4L6 21zM9 21 16.500 6h4L13 21zM16 21l4.500-9H23v3.500L20 21z"/></svg>BlackGriffin</a>
         <p>BlackGriffin generates simulated visitors for testing and demos. Do not present its numbers as real traffic.</p>
       </div>
-      <nav aria-label="Product"><h2>Product</h2><a href="/console">Console</a><a href="#system">System</a><a href="#uses">Uses</a><a href="#capabilities">Capabilities</a></nav>
-      <nav aria-label="Developers"><h2>Developers</h2><a href="/readme">Guide</a><a href="/realism">Realism file</a><a href="/api/sessions?limit=5">Sessions</a><a href="/api/config">Settings</a></nav>
+      <nav aria-label="Product"><h2>Product</h2><a href="console">Console</a><a href="#system">System</a><a href="#uses">Uses</a><a href="#capabilities">Capabilities</a></nav>
+      <nav aria-label="Developers"><h2>Developers</h2><a href="https://github.com/JeyaVardhan-L/Black_Griffin#readme">Guide</a><a href="https://github.com/JeyaVardhan-L/Black_Griffin/blob/main/realism.js">Realism file</a><a href="https://github.com/JeyaVardhan-L/Black_Griffin">Source code</a><a href="https://github.com/JeyaVardhan-L/Black_Griffin/blob/main/LICENSE">Licence</a></nav>
       <nav aria-label="Open tools"><h2>Open tools</h2><a href="https://leafletjs.com">Leaflet</a><a href="https://www.naturalearthdata.com">Natural Earth</a><a href="https://expressjs.com">Express</a></nav>
     </div>
     <div class="footer-strip"><div class="frame"><span>© 2026 BlackGriffin</span><span>Runs on your computer</span></div></div>
   </footer>
-  <script type="module" src="/home.js"></script>
+  <script type="module" src="home.js"></script>
 </body>
 </html>

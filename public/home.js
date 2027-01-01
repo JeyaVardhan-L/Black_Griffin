@@ -1,6 +1,8 @@
 // Landing page behaviour: the system chapters, the use-case selector, and a
 // preview window fed by the running simulator.
 
+import { STREAM_LABEL, connect } from './connection.js';
+
 const $ = (id) => document.getElementById(id);
 document.documentElement.classList.add('js');
 
@@ -54,7 +56,7 @@ followScroll();
 const options = [...document.querySelectorAll('.option')];
 const views = [...document.querySelectorAll('.view')];
 let use = 'counts';
-document.querySelector('[data-view=events] .view-title').textContent = `ws://${location.host}/live`;
+document.querySelector('[data-view=events] .view-title').textContent = STREAM_LABEL;
 
 function showUse(next) {
   use = next;
@@ -147,24 +149,19 @@ const messages = {
   },
 };
 
-function connect() {
-  const socket = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/live`);
-  socket.addEventListener('message', ({ data }) => {
-    const message = JSON.parse(data);
-    messages[message.type]?.(message);
-    if (!connected) {
-      connected = true;
-      drawPreview();
-    }
-  });
-  socket.addEventListener('close', () => {
-    connected = false;
-    $('p-offline').textContent = 'The simulator is not answering. Trying again.';
-    drawPreview();
-    setTimeout(connect, 3000);
-  });
-}
 // Once a second reads calmly; events arrive faster than that.
 setInterval(() => { if (connected && !document.hidden) drawPreview(); }, 1000);
 drawPreview();
-connect();
+connect({
+  onMessage(message) {
+    messages[message.type]?.(message);
+    if (connected) return;
+    connected = true;
+    drawPreview();
+  },
+  onClose() {
+    connected = false;
+    $('p-offline').textContent = 'The simulator is not answering. Trying again.';
+    drawPreview();
+  },
+});

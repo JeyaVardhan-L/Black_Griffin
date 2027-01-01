@@ -1,6 +1,7 @@
-// Page logic: keeps a copy of the simulator's state from the WebSocket and
+// Page logic: keeps a copy of the simulator's state from the connection and
 // draws the counts, map and session list from it.
 
+import { connect } from './connection.js';
 import { createMap } from './map.js';
 import { createSettings } from './settings.js';
 
@@ -191,26 +192,20 @@ setInterval(() => {
 
 // --- Connection ------------------------------------------------------------
 
-let retryMs = 1000;
-function connect() {
-  const socket = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/live`);
-  socket.addEventListener('open', () => {
+const start = () => connect({
+  onOpen() {
     connected = true;
-    retryMs = 1000;
     $('notice').hidden = true;
-  });
-  socket.addEventListener('message', ({ data }) => {
-    const message = JSON.parse(data);
+  },
+  onMessage(message) {
     messages[message.type]?.(message);
-  });
-  socket.addEventListener('close', () => {
+  },
+  onClose() {
     connected = false;
     $('notice').textContent = 'Lost the connection to the simulator. Trying again; if this stays, check that it is still running.';
     $('notice').hidden = false;
-    setTimeout(connect, retryMs);
-    retryMs = Math.min(retryMs * 2, 10000);
-  });
-}
+  },
+});
 
 // --- Page controls ---------------------------------------------------------
 
@@ -236,4 +231,4 @@ setFilter(filter);
 // Open by default where there is room beside the map.
 const asked = new URLSearchParams(location.search).get('settings');
 showSettings(asked ? asked === 'open' : matchMedia('(min-width: 1101px)').matches);
-connect();
+start();

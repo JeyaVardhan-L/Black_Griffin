@@ -1,4 +1,6 @@
-// The Leaflet map: country outlines from our own server, one marker per visitor.
+// The Leaflet map: country outlines from our own files, one marker per visitor.
+
+import { WORLD_URL } from './connection.js';
 
 const PIN_MS = 6000; // how long a new visitor stays a pin before becoming a dot
 const LEAVE_MS = 1200; // matches .pin.is-leaving in console.css
@@ -33,7 +35,7 @@ export function createMap(element, message) {
     if (!userMoved) fit();
   }).observe(element);
 
-  fetch('/api/world')
+  fetch(WORLD_URL)
     .then((response) => {
       if (!response.ok) throw new Error(String(response.status));
       return response.json();

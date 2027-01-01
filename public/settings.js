@@ -1,5 +1,7 @@
 // The settings panel. Changes are sent as they are made; there is no save button.
 
+import { saveConfig } from './connection.js';
+
 const SEND_AFTER_MS = 250;
 const FIELDS = ['target', 'speed', 'dwellMinSec', 'dwellMaxSec'];
 
@@ -49,16 +51,9 @@ export function createSettings() {
     sendTimer = undefined;
     sending += 1;
     try {
-      const response = await fetch('/api/config', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(read()),
-      });
-      if (response.ok) say('Saved. The count moves over the next minute or so.');
-      else {
-        const { error, field } = await response.json();
-        say(error, field ?? 'form');
-      }
+      const { error, field } = await saveConfig(read());
+      if (error) say(error, field ?? 'form');
+      else say('Saved. The count moves over the next minute or so.');
     } catch {
       say('Not saved: the simulator did not answer.', 'form');
     } finally {

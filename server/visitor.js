@@ -1,6 +1,5 @@
 // Builds one simulated visitor: who they are and what they do while here.
 
-import { randomUUID } from 'node:crypto';
 import { BEHAVIOUR, PAGES, REFERRERS, REGIONS, USER_AGENTS } from '../realism.js';
 import { between, intBetween, pick, pickWeighted } from './random.js';
 
@@ -142,7 +141,7 @@ export function createVisitor({ rng, config, ipPool, returning, simNow, wallNow 
 
   return {
     simulated: true, // every record says what it is, on the wire and on disk
-    id: randomUUID(),
+    id: crypto.randomUUID(),
     ...identity,
     returning: Boolean(returning),
     referrer: referrer.label,

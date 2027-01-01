@@ -2,6 +2,8 @@
 
 Synthetic traffic for testing and demonstrating live dashboards. BlackGriffin generates simulated website visitors and shows them live: how many are here now, how many visits today, pins dropping on a world map, and a session list. It runs on your computer and makes everything up from a traffic model. It sends no requests to any website or analytics service.
 
+Try it in your browser: https://jeyavardhan-l.github.io/Black_Griffin/
+
 ## Run it
 
 You need Node 20 or newer.
@@ -57,6 +59,12 @@ To start over, stop the simulator and delete the `data` folder.
 
 Messages and session records carry `"simulated": true`, and the console and the landing page preview show a "Simulated data" label. Keep both. This suits demos, design work and testing a live dashboard. Showing these numbers to real visitors as if they were real people is misleading, and consumer-protection rules in many countries prohibit it. For a public site, feed the same display from real analytics.
 
+## The website version
+
+`npm run build` writes the site to `dist/` as plain files. There is no server in that version: the same simulation runs inside each visitor's browser and is saved in that browser's storage, so everyone sees their own crowd. It has no WebSocket, HTTP interface or session file.
+
+`npm run deploy` builds it and publishes it on the `gh-pages` branch, which GitHub Pages serves.
+
 ## About the IP addresses
 
 They are random numbers behind rough country prefixes. Some will match addresses that real people use, by chance. They say nothing about those people, and nothing is sent to them. The prefixes are approximations, so a lookup service may place one in a different country.
@@ -69,6 +77,9 @@ They are random numbers behind rough country prefixes. Some will match addresses
 | `server/simulator.js` | Arrivals, departures and counts |
 | `server/visitor.js` | Builds a visitor and plans their visit |
 | `server/index.js` | Web server, WebSocket and timers |
+| `server/messages.js`, `server/assets.js` | Message format, and files taken from npm packages |
+| `browser/connection.js` | Runs the simulation in the page for the website version |
+| `scripts/build.js`, `scripts/deploy.js` | Build and publish the website version |
 | `server/config.js`, `server/store.js` | Settings checks, saving to disk |
 | `public/index.html`, `home.css`, `home.js` | Landing page |
 | `public/console.html`, `console.css`, `console.js` | Console: counts and session list |
