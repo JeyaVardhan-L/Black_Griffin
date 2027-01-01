@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlackGriffin: synthetic traffic for live dashboards</title>
+  <meta name="description" content="BlackGriffin fills a live dashboard with simulated visitors, so you can test and demo it before real traffic arrives.">
+  <meta property="og:title" content="BlackGriffin: synthetic traffic for live dashboards">
+  <meta property="og:description" content="Simulated visitors for testing and demonstrating a live dashboard before real traffic arrives.">
+  <link rel="icon" href="art/mark.svg">
+  <link rel="preload" href="vendor/serif/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+    <symbol id="check" viewBox="0 0 16 16"><path d="M4 8.500l2.700 2.700L12 5.500"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5M18 14.500c2 .8 3 2.700 3 5.500"/></symbol>
+    <symbol id="speed" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5M12 14h.01"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="stream" viewBox="0 0 24 24"><path d="M3 9h13l-3-3M21 15H8l3 3"/></symbol>
+    <symbol id="braces" viewBox="0 0 24 24"><path d="M9 4c-3 0-3 1-3 3v2c0 2-1 3-2 3 1 0 2 1 2 3v2c0 2 0 3 3 3M15 4c3 0 3 1 3 3v2c0 2 1 3 2 3-1 0-2 1-2 3v2c0 2 0 3-3 3"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="BlackGriffin home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 8 9h4L6 21zM9 21 16.500 6h4L13 21zM16 21l4.500-9H23v3.500L20 21z"/></svg>BlackGriffin</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#system">System</a><a href="#uses">Uses</a><a href="#capabilities">Capabilities</a><a href="#start">Start</a>
+      </nav>
+      <a class="capsule capsule-light capsule-small header-action" href="console">Console</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="frame hero-copy">
+        <h1>Live traffic,<br>before launch day</h1>
+        <p class="lede">BlackGriffin fills your live dashboard with simulated visitors who arrive, browse and leave. <span>Test the counts, the map and the quiet hours before anyone real shows up.</span></p>
+        <div class="actions">
+          <a class="capsule capsule-light" href="console">Open the console <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="capsule" href="#start">Run it locally</a>
+        </div>
+      </div>
+      <div class="field" aria-hidden="true"></div>
+      <div class="frame">
+        <ul class="proof">
+          <li>Node.js</li><li>Express</li>
+          <li class="proof-caption">Built on open tools you already know</li>
+          <li>Leaflet</li><li>WebSocket</li><li>TopoJSON</li><li>World Atlas</li><li>Natural Earth</li><li>JSON Lines</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="system" id="system" aria-labelledby="system-title">
+      <h2 class="visually-hidden" id="system-title">How the system works</h2>
+      <div class="system-stage">
+        <div class="frame system-grid">
+          <ol class="chapters">
+            <li class="chapter is-active" data-chapter="0">
+              <button type="button" class="chapter-tab" aria-expanded="true"><i></i>01 Arrivals</button>
+              <div class="chapter-body"><h3>People turn up at random, near your target</h3>
+                <p>You set how many visitors should be here at once. BlackGriffin works out the arrival rate from how long each one stays, so the count wanders the way a real one does.</p></div>
+            </li>
+            <li class="chapter" data-chapter="1">
+              <button type="button" class="chapter-tab" aria-expanded="false"><i></i>02 Identity</button>
+              <div class="chapter-body"><h3>Everyone comes from somewhere</h3>
+                <p>Each visitor gets a real city’s coordinates, a plausible IP address, a current browser and a referrer. You choose how the regions mix.</p></div>
+            </li>
+            <li class="chapter" data-chapter="2">
+              <button type="button" class="chapter-tab" aria-expanded="false"><i></i>03 Visit</button>
+              <div class="chapter-body"><h3>They read, scroll and move on</h3>
+                <p>Visits have a landing page, a few scrolls and sometimes a second or third page. Most are short and some run long, within the range you set.</p></div>
+            </li>
+            <li class="chapter" data-chapter="3">
+              <button type="button" class="chapter-tab" aria-expanded="false"><i></i>04 Stream</button>
+              <div class="chapter-body"><h3>Your dashboard hears about it live</h3>
+                <p>Arrivals, page views and departures go out over a WebSocket. Finished sessions are saved to disk, so the numbers survive a restart.</p>
+                <a class="capsule capsule-small" href="console">Watch the stream</a></div>
+            </li>
+          </ol>
+          <div class="drafting">
+            <svg class="plates" viewBox="0 0 570 640" role="img" aria-label="Diagram of four stacked layers: arrivals, identity, visit and stream" data-active="0">
+        <path class="spine" d="M60 126V514M412 126V514M236 214V602"/>
+        <g class="plate" data-layer="3">
+          <path class="edge" d="M60 514v14L236 616L412 528v-14L236 602zM236 602v14"/>
+          <path class="face" d="M236 426L412 514L236 602L60 514z"/>
+          <g transform="matrix(1.76 0.88 -1.76 0.88 236 426)"><path class="faint" d="M8 14H92M8 23H92M8 32H92M8 41H92M8 50H92M8 59H92M8 68H92M8 77H92M8 86H92"/><path class="bar" d="M12 17h60v3H12z"/><path class="bar" d="M12 26h44v3H12z"/><path class="bar" d="M12 35h70v3H12z"/><path class="bar" d="M12 44h36v3H12z"/><path class="bar" d="M12 53h58v3H12z"/><path class="bar" d="M12 62h66v3H12z"/><path class="bar" d="M12 71h30v3H12z"/><path class="bar" d="M12 80h52v3H12z"/><path class="mark" d="M84 17l4 3-4 3M84 26l4 3-4 3M84 35l4 3-4 3"/></g>
+          <path class="leader" d="M412 514h28v-22h20"/><circle class="tip" cx="464" cy="492" r="4"/><circle class="halo" cx="464" cy="492" r="9"/>
+          <text x="480" y="497">Stream</text>
+        </g>
+        <g class="plate" data-layer="2">
+          <path class="edge" d="M60 380v14L236 482L412 394v-14L236 468zM236 468v14"/>
+          <path class="face" d="M236 292L412 380L236 468L60 380z"/>
+          <g transform="matrix(1.76 0.88 -1.76 0.88 236 292)"><path class="line" d="M12 14h22v72H12zM39 14h22v72H39zM66 14h22v72H66zM34 50h5M61 50h5"/><path class="bar" d="M15 19h16v4H15zM42 19h16v4H42zM69 19h16v4H69z"/><path class="faint" d="M15 30h16M15 36h12M15 42h16M42 30h16M42 36h10M69 30h16M69 36h16M69 42h8"/><path class="mark" d="M31 30v18M58 30v34M85 30v9"/></g>
+          <path class="leader" d="M412 380h28v-22h20"/><circle class="tip" cx="464" cy="358" r="4"/><circle class="halo" cx="464" cy="358" r="9"/>
+          <text x="480" y="363">Visit</text>
+        </g>
+        <g class="plate" data-layer="1">
+          <path class="edge" d="M60 246v14L236 348L412 260v-14L236 334zM236 334v14"/>
+          <path class="face" d="M236 158L412 246L236 334L60 246z"/>
+          <g transform="matrix(1.76 0.88 -1.76 0.88 236 158)"><path class="faint" d="M17 6V94M6 17H94M28 6V94M6 28H94M39 6V94M6 39H94M50 6V94M6 50H94M61 6V94M6 61H94M72 6V94M6 72H94M83 6V94M6 83H94"/><circle class="dot" cx="17" cy="28" r="1.7"/><circle class="dot" cx="28" cy="39" r="1.7"/><circle class="dot" cx="28" cy="61" r="1.7"/><circle class="dot" cx="39" cy="28" r="1.7"/><circle class="dot" cx="50" cy="50" r="1.7"/><circle class="dot" cx="61" cy="39" r="1.7"/><circle class="dot" cx="61" cy="72" r="1.7"/><circle class="dot" cx="72" cy="28" r="1.7"/><circle class="dot" cx="83" cy="61" r="1.7"/><circle class="dot" cx="72" cy="83" r="1.7"/><circle class="dot" cx="39" cy="83" r="1.7"/><path class="mark" d="M44 44h12v12H44zM50 44V28H72M56 50H83V61"/></g>
+          <path class="leader" d="M412 246h28v-22h20"/><circle class="tip" cx="464" cy="224" r="4"/><circle class="halo" cx="464" cy="224" r="9"/>
+          <text x="480" y="229">Identity</text>
+        </g>
+        <g class="plate" data-layer="0">
+          <path class="edge" d="M60 112v14L236 214L412 126v-14L236 200zM236 200v14"/>
+          <path class="face" d="M236 24L412 112L236 200L60 112z"/>
+          <g transform="matrix(1.76 0.88 -1.76 0.88 236 24)"><path class="faint" d="M28 6V94M6 28H94M50 6V94M6 50H94M72 6V94M6 72H94"/><path class="line" d="M8 50H92"/><path class="mark" d="M8.0 50v-9M10.6 50v-20M12.0 50v-6M13.3 50v-9M20.0 50v-9M22.7 50v-6M25.8 50v-20M28.5 50v-9M37.3 50v-20M38.6 50v-9M44.4 50v-14M47.9 50v-20M56.8 50v-20M62.2 50v-14M63.6 50v-6M66.2 50v-20M67.6 50v-6M70.0 50v-6M73.4 50v-9M77.3 50v-9M81.5 50v-6M84.8 50v-9M86.3 50v-20M91.8 50v-20"/><path class="bar" d="M8 66h84v5H8zM8 78h52v5H8z"/></g>
+          <path class="leader" d="M412 112h28v-22h20"/><circle class="tip" cx="464" cy="90" r="4"/><circle class="halo" cx="464" cy="90" r="9"/>
+          <text x="480" y="95">Arrivals</text>
+        </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="uses" id="uses" aria-labelledby="uses-title">
+      <div class="frame uses-grid">
+        <div class="uses-copy">
+          <h2 id="uses-title">Put the hard moments on demand</h2>
+          <div class="selector">
+            <div class="option is-active" data-use="counts">
+              <h3><button type="button" aria-expanded="true" aria-controls="use-counts">Test a live counter</button></h3>
+              <div class="option-body" id="use-counts">
+                <p>Raise the target and watch your counter climb. Drop it and check that it drains without flickering.</p>
+                <ul class="checks"><li>Ramps, dips and a midnight reset</li><li>An averaged count beside the exact one</li></ul>
+                <a class="capsule capsule-small" href="console?settings=open">Change the target</a>
+              </div>
+            </div>
+            <div class="option" data-use="regions">
+              <h3><button type="button" aria-expanded="false" aria-controls="use-regions">Rehearse a demo</button></h3>
+              <div class="option-body" id="use-regions">
+                <p>Weight the crowd toward the region your audience cares about, then show a map that keeps moving while you talk.</p>
+                <ul class="checks"><li>Seven regions with their own weights</li><li>A label that says the data is simulated</li></ul>
+                <a class="capsule capsule-small" href="console?settings=open">Set the regions</a>
+              </div>
+            </div>
+            <div class="option" data-use="events">
+              <h3><button type="button" aria-expanded="false" aria-controls="use-events">Exercise a pipeline</button></h3>
+              <div class="option-body" id="use-events">
+                <p>Point your consumer at the stream and turn up the speed. You see how it copes with bursts before your customers do.</p>
+                <ul class="checks"><li>Up to ten times normal speed</li><li>One JSON message per batch of events</li></ul>
+                <a class="capsule capsule-small" href="https://github.com/JeyaVardhan-L/Black_Griffin#using-the-data-elsewhere">Read the format</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage stage-dusk">
+          <div class="window" id="preview">
+            <div class="window-head"><span>BlackGriffin console</span><span class="badge">Simulated data</span></div>
+            <div class="view" data-view="counts">
+              <div class="view-figures"><p><strong id="p-count">0</strong>here now</p><p><strong id="p-total">0</strong>visits today</p></div>
+              <ul class="view-rows" id="p-sessions"></ul>
+            </div>
+            <div class="view" data-view="regions" hidden>
+              <p class="view-title">Visitors here now, by region</p>
+              <ul class="view-bars" id="p-regions"></ul>
+            </div>
+            <div class="view" data-view="events" hidden>
+              <p class="view-title">ws://localhost:3000/live</p>
+              <pre class="view-code" id="p-events"></pre>
+            </div>
+            <p class="view-offline" id="p-offline">Connecting to the simulator</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities" id="capabilities" aria-labelledby="cap-title">
+      <div class="frame">
+        <h2 id="cap-title">A crowd you control, data you can use</h2>
+        <div class="index">
+          <div>
+            <h3>Shape the crowd</h3>
+            <ul>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#people"/></svg></span><div><h4>Visitors at once</h4><p>Any target from 5 to 300, held with natural churn.</p></div></li>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg></span><div><h4>Length of visit</h4><p>A shortest and longest stay, with most visits near the short end.</p></div></li>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#speed"/></svg></span><div><h4>Speed</h4><p>Slow it to a quarter or run it ten times faster.</p></div></li>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg></span><div><h4>Region mix</h4><p>Weight seven regions, or switch some of them off.</p></div></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Use the data</h3>
+            <ul>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg></span><div><h4>Live map</h4><p>Pins drop on real city coordinates and fade as visits end.</p></div></li>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#stream"/></svg></span><div><h4>Event stream</h4><p>Counts every two seconds, and events as they happen.</p></div></li>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></span><div><h4>Session log</h4><p>The newest 5,000 visits, kept through a restart.</p></div></li>
+              <li><span class="holder"><svg class="icon" aria-hidden="true"><use href="#braces"/></svg></span><div><h4>HTTP interface</h4><p>Read sessions and change settings from your own tests.</p></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="arguments" aria-label="What to expect from the data">
+      <div class="frame arguments-grid">
+        <div><h2>It never pretends to be real</h2><p>Every message and saved record is marked as simulated, and the console says so beside its name. Use it for testing and demos. For a public site, feed the same display from your own analytics.</p></div>
+        <div><h2>Nothing leaves your computer</h2><p>BlackGriffin runs locally and sends no requests to any website or analytics service. The visitors, addresses and visits exist only inside the simulator.</p></div>
+      </div>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="frame start-grid">
+        <div class="start-copy">
+          <h2 id="start-title">Start with one command</h2>
+          <p class="lede">Clone the project with Node 20 or newer installed. The first run installs what it needs, and after that it works offline.</p>
+          <ul class="checks checks-large"><li>No account to create</li><li>No keys or map service to set up</li><li>One file holds every place, browser and referrer</li></ul>
+        </div>
+        <div class="stage stage-morning">
+          <div class="modules">
+            <div class="module"><p>Terminal</p><pre>git clone https://github.com/JeyaVardhan-L/Black_Griffin.git
+cd Black_Griffin
+npm start</pre></div>
+            <div class="module"><p>realism.js</p><pre>target: 80,
+speed: 1,
+dwellMinSec: 10,
+dwellMaxSec: 240,</pre></div>
+            <div class="module"><p>beat</p><pre>{ "simulated": true,
+  "type": "beat",
+  "count": <b id="b-count">80</b>,
+  "shown": <b id="b-shown">80</b> }</pre></div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <ul class="resources">
+          <li><a href="console"><h3>Open the console</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>Watch the map and change the crowd as it moves.</p></a></li>
+          <li><a href="https://github.com/JeyaVardhan-L/Black_Griffin#readme"><h3>Read the guide</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>How the model works, and what each setting does.</p></a></li>
+          <li><a href="https://github.com/JeyaVardhan-L/Black_Griffin/blob/main/realism.js"><h3>Tune the realism</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>Cities, browsers, referrers and pages in one file.</p></a></li>
+          <li><a href="https://github.com/JeyaVardhan-L/Black_Griffin"><h3>Get the source</h3><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><p>The whole project, under the MIT licence.</p></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>Fill it, stress it and fix it before your first real visitor</h2>
+      <a class="capsule capsule-light" href="console">Open the console <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-grid">
+      <div class="footer-id">
+        <a class="brand" href="./" aria-label="BlackGriffin home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 8 9h4L6 21zM9 21 16.500 6h4L13 21zM16 21l4.500-9H23v3.500L20 21z"/></svg>BlackGriffin</a>
+        <p>BlackGriffin generates simulated visitors for testing and demos. Do not present its numbers as real traffic.</p>
+      </div>
+      <nav aria-label="Product"><h2>Product</h2><a href="console">Console</a><a href="#system">System</a><a href="#uses">Uses</a><a href="#capabilities">Capabilities</a></nav>
+      <nav aria-label="Developers"><h2>Developers</h2><a href="https://github.com/JeyaVardhan-L/Black_Griffin#readme">Guide</a><a href="https://github.com/JeyaVardhan-L/Black_Griffin/blob/main/realism.js">Realism file</a><a href="https://github.com/JeyaVardhan-L/Black_Griffin">Source code</a><a href="https://github.com/JeyaVardhan-L/Black_Griffin/blob/main/LICENSE">Licence</a></nav>
+      <nav aria-label="Open tools"><h2>Open tools</h2><a href="https://leafletjs.com">Leaflet</a><a href="https://www.naturalearthdata.com">Natural Earth</a><a href="https://expressjs.com">Express</a></nav>
+    </div>
+    <div class="footer-strip"><div class="frame"><span>© 2026 BlackGriffin</span><span>Runs on your computer</span></div></div>
+  </footer>
+  <script type="module" src="home.js"></script>
+</body>
+</html>
